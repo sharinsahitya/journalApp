@@ -357,3 +357,14 @@ journalEntries: [],
 _class: 'net.engineeringdigest.journalApp.entity.User'
 }
 ]
+
+MongoDBFactory helps in making connections with db.With help of it sessions are made.
+Sessions meands, at higher level, as TransactionalContext 
+
+Cluster -> means a group of nodes so that sharding and replication can happen .Like we,had created an instance of mongodb,
+similarly we will have it in here as well but there wont be one there will be more than one server.
+
+Replication -> You have a server ,same copy of data will be there on another server as well,so that if something goes
+wrong on one server,the request goes back to another server
+
+Sharding->data will be stored in a distributed manner on different server

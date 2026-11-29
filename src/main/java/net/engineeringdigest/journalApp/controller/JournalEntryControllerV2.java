@@ -46,6 +46,7 @@ public class JournalEntryControllerV2 {
             return new ResponseEntity<>(myEntry,HttpStatus.CREATED);
         }
         catch(Exception e){
+            e.printStackTrace();
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
     }
