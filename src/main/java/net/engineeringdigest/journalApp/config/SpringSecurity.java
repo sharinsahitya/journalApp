@@ -1,6 +1,6 @@
 package net.engineeringdigest.journalApp.config;
 
-
+import jakarta.servlet.DispatcherType;
 import net.engineeringdigest.journalApp.service.UserDetailsServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -26,7 +26,8 @@ public class SpringSecurity {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception{
         return http.authorizeHttpRequests(request -> request
-                .requestMatchers(HttpMethod.POST, "/user").permitAll()
+                                .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+                                .requestMatchers(HttpMethod.POST, "/user").permitAll()
                 .requestMatchers("/public/**").permitAll()
                                 .requestMatchers("/journal/**","/user/**").authenticated()
 //                .requestMatchers("/journal/**","/user/**").authenticated()

@@ -26,7 +26,7 @@ public class UserService {
         userRepository.save(user);
     }
 
-    public void saveNewUser(User user){
+    public void saveUser(User user){
         userRepository.save(user);
     }
 
@@ -40,5 +40,11 @@ public class UserService {
 
     public void deleteByIdUser(ObjectId id){
         userRepository.deleteById(id);
+    }
+
+    public void saveAdmin(User user){
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        user.setRoles(Arrays.asList("USER","ADMIN"));
+        userRepository.save(user);
     }
 }

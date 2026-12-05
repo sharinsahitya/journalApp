@@ -12,7 +12,7 @@ public class PublicController {
     @Autowired
     private UserService userService;
 
-    @GetMapping
+    @GetMapping("/health-check")
     public String healthCheck(){
         return "Ok";
     }
