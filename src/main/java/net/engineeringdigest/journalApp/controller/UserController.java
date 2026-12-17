@@ -1,9 +1,13 @@
 package net.engineeringdigest.journalApp.controller;
 
 
+import com.fasterxml.jackson.databind.JsonNode;
 import net.engineeringdigest.journalApp.entity.User;
+import net.engineeringdigest.journalApp.entity.WeatherResponse;
 import net.engineeringdigest.journalApp.repository.UserRepository;
+import net.engineeringdigest.journalApp.service.NewsApiService;
 import net.engineeringdigest.journalApp.service.UserService;
+import net.engineeringdigest.journalApp.service.WeatherService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -21,6 +25,12 @@ public class UserController {
 
     @Autowired
     private UserRepository userRepository;
+
+    @Autowired
+    private WeatherService weatherService;
+
+    @Autowired
+    private NewsApiService newsApiService;
 
     @GetMapping
     public List<User> getAllUsers(){
@@ -52,4 +62,20 @@ public class UserController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
+    @GetMapping("/weather")
+    public ResponseEntity<String> greeting(@RequestParam(defaultValue = "Delhi") String city){
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        WeatherResponse weather = weatherService.getWeather(city);
+        String message = "Hi" + authentication.getName()
+                + "!Weather in " +weather.getLocation().getName()
+                + ": " + weather.getCurrent().getTemperature()
+                + weather.getCurrent().getFeelsLike() + "°C.";
+        return new ResponseEntity<>("Hi " + authentication.getName(),HttpStatus.OK);
+    }
+
+    //JsonNode represents the returned JSON without needing response classes yet.
+    @GetMapping("/news")
+    public JsonNode news(){
+        return newsApiService.getHeadlines();
+    }
 }
